@@ -31,7 +31,7 @@ export const techIcons: Tech[] = [
   { id: 'figma', icon: 'logos:figma', mono: 'simple-icons:figma', title: 'Figma', ring: 'ship', mood: 'smile', say: { es: 'Donde empiezan las ideas.', en: 'Where ideas start.' } },
   { id: 'tailwind', icon: 'logos:tailwindcss-icon', mono: 'simple-icons:tailwindcss', title: 'Tailwind CSS', ring: 'ship', mood: 'surprise', say: { es: 'Del diseño al estilo en minutos.', en: 'From design to style in minutes.' } },
   { id: 'cloudflare', icon: 'logos:cloudflare-icon', mono: 'simple-icons:cloudflare', title: 'Cloudflare', ring: 'ship', mood: 'smile', say: { es: 'Rápido en todo el mundo.', en: 'Fast everywhere.' } },
-  { id: 'vercel', icon: 'logos:vercel-icon', mono: 'simple-icons:vercel', title: 'Vercel', ring: 'ship', mood: 'wink', say: { es: 'Aquí vive esta web.', en: 'This site lives here.' } },
+  { id: 'vercel', icon: 'logos:vercel-icon', mono: 'simple-icons:vercel', title: 'Vercel', ring: 'ship', mood: 'wink', say: { es: 'Esta web vivió aquí hasta 2026.', en: 'This site lived here until 2026.' } },
 ];
 
 /** For work first, then for chatting */
