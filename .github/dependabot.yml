@@ -1,0 +1,25 @@
+# Looks for new versions every Saturday. Merging a pull request makes Vercel deploy the site.
+# Major versions are left out because they can break the site: check them by hand.
+# Security updates do not wait for Saturday.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "06:00"
+      timezone: Europe/Madrid
+    cooldown:
+      default-days: 3
+    assignees: [antoniogiroz]
+    groups:
+      packages:
+        applies-to: version-updates
+        patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
