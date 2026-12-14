@@ -11,6 +11,14 @@ Personal site of Antonio Giroz. Built with Astro 7, in Spanish (`/`) and English
 | `pnpm build`   | Build the static site                         |
 | `pnpm check`   | Type-check the project                        |
 
+## Docker
+
+The `Dockerfile` builds the site and serves it with nginx (`nginx.conf`, `security-headers.conf`):
+
+```sh
+docker build -t antoniogiroz-web . && docker run --rm -p 8080:80 antoniogiroz-web
+```
+
 ## Structure
 
 - `src/avatar/` — the live pixel avatar. `engine.ts` draws the 48 × 48 grid; `element.ts` defines `<pixel-avatar>`.

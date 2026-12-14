@@ -1,14 +1,12 @@
 import { defineConfig } from 'astro/config';
 import unocss from 'unocss/astro';
 import icon from 'astro-icon';
-import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://antoniogiroz.com',
-  // Every page is prerendered; the Vercel adapter still handles deployment
+  // Every page is prerendered; nginx serves the files (see Dockerfile)
   output: 'static',
-  adapter: vercel(),
   i18n: {
     locales: ['es', 'en'],
     defaultLocale: 'es',
