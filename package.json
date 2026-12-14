@@ -20,7 +20,7 @@
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@fontsource/silkscreen": "^5.3.0",
     "@fontsource/sora": "5.3.0",
-    "astro": "7.3.5",
+    "astro": "7.4.7",
     "astro-icon": "1.2.0"
   },
   "devDependencies": {
@@ -35,6 +35,6 @@
     "postcss-preset-env": "11.5.4",
     "typescript": "^6.0.3",
     "unocss": "66.10.5",
-    "vite": "8.3.1"
+    "vite": "8.3.3"
   }
 }
