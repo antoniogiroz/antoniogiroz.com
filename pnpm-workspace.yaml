@@ -1,6 +1,10 @@
-# A single-package project. pnpm 9 (used by Vercel for lockfile v9) needs the packages field.
+# A single-package project.
 packages:
   - '.'
 
 allowBuilds:
   esbuild: true
+
+# css-what 7 has two known security problems, fixed in 8.1. svgo 4.1 still asks for 7: remove this when svgo moves to 8.
+overrides:
+  'css-what@7': ^8.1.0
