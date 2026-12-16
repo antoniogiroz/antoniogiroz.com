@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><!-- The picture of a shared link: see og.sh. All in the middle, so a square crop keeps it whole. --><style>
+@font-face{font-family:B;src:url(../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:GM;src:url(../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:SK;src:url(../node_modules/@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
+body>*{position:absolute}
+body{background:linear-gradient(180deg,#c5e3ea,#e3eff1 72%);color:#0e1c25}
+.hills{left:0;bottom:0}
+.avatar{left:450px;top:62px;width:300px;height:300px;border-radius:27%;background:url(../public/images/antonio-giroz.png) center/cover;image-rendering:pixelated;box-shadow:0 30px 60px -18px rgba(43,71,100,.5)}
+.say{left:738px;top:40px;padding:13px 22px 17px;border:4px solid #0e1c25;background:#f7fcfd;box-shadow:7px 7px 0 #4bc0cd;font:400 27px SK}
+.say:after{content:"";position:absolute;left:14px;bottom:-20px;width:20px;height:20px;background:#0e1c25;clip-path:polygon(0 0,100% 0,0 100%)}
+h1,p{left:0;right:0;text-align:center}
+h1{top:384px;font:750 84px/1.04 B;letter-spacing:-.035em}
+p{top:492px;font:550 25px/1.4 GM;color:#1d6c75}
+</style></head><body>
+<svg class="hills" width="1200" height="200"><path d="M0 70C200 10 380 100 620 60S1020 20 1200 70V200H0Z" fill="#bcdce2"/><path d="M0 130C260 80 420 160 700 120S1060 100 1200 130V200H0Z" fill="#a3cdd5"/></svg>
+<div class="avatar"></div><div class="say"></div><h1>Antonio Giroz</h1><p></p>
+<script>
+const c={en:{say:'Hi!',p:'Frontend Team Lead · since 2007'},es:{say:'¡Hola!',p:'Frontend Team Lead · desde 2007'}}[new URLSearchParams(location.search).get('lang')||'es'];
+document.querySelector('.say').textContent=c.say;document.querySelector('p').textContent=c.p;
+</script></body></html>

@@ -26,7 +26,7 @@ const alternate = Astro.props.alternate ?? localePath(other, stripLang(Astro.url
 const pageTitle = title ? `${title} · Antonio Giroz` : t('meta.title');
 const pageDescription = description ?? t('meta.description');
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+const ogImage = new URL(`/og/share-${lang}.png`, Astro.site);
 // Who the site is about, for search engines: the profiles are the ones of the contact section
 const person = JSON.stringify({
   '@context': 'https://schema.org',
