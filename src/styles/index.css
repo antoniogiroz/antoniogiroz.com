@@ -28,8 +28,8 @@
   /* Space the floating header takes at the top of every page */
   --header-h: 84px;
   /* The ground at dusk: the front hill of the home's last section and the footer below it */
-  --dusk-ground: #a9665e;
-  --dusk-ink: #fbe7de;
+  --dusk-ground: #9f5d55;
+  --dusk-ink: #fff4ee;
 
   color-scheme: light;
 }
