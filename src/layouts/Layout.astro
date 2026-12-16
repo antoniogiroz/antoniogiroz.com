@@ -1,6 +1,7 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { socials } from '../constants';
 import { localePath, stripLang, useTranslations, type Lang } from '../i18n/ui';
 import '../styles/index.css';
 
@@ -12,11 +13,13 @@ interface Props {
   alternate?: string;
   /** Home: the hero avatar docks in the header and contact lives in the page */
   home?: boolean;
+  /** The 404 page answers for any address, so it stays out of search engines and has no address of its own */
+  missing?: boolean;
   /** The page has its own big avatar, which travels between pages instead of the header one */
   ownAvatar?: boolean;
 }
 
-const { lang, title, description, home = false, ownAvatar = false } = Astro.props;
+const { lang, title, description, home = false, missing = false, ownAvatar = false } = Astro.props;
 const t = useTranslations(lang);
 const other: Lang = lang === 'es' ? 'en' : 'es';
 const alternate = Astro.props.alternate ?? localePath(other, stripLang(Astro.url.pathname));
@@ -24,6 +27,22 @@ const pageTitle = title ? `${title} · Antonio Giroz` : t('meta.title');
 const pageDescription = description ?? t('meta.description');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
+// Who the site is about, for search engines: the profiles are the ones of the contact section
+const person = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: 'Antonio Giroz', url: new URL('/', Astro.site), inLanguage: ['es', 'en'] },
+    {
+      '@type': 'Person',
+      name: 'Antonio Giroz',
+      url: new URL('/', Astro.site),
+      image: new URL('/images/antonio-giroz.png', Astro.site),
+      jobTitle: 'Frontend Team Lead',
+      worksFor: { '@type': 'Organization', name: 'FMIT' },
+      sameAs: socials.map((social) => social.href),
+    },
+  ],
+});
 ---
 
 <!doctype html>
@@ -33,9 +52,17 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang={lang} href={canonical} />
-    <link rel="alternate" hreflang={other} href={new URL(alternate, Astro.site)} />
+    {missing && <meta name="robots" content="noindex" />}
+    {
+      !missing && (
+        <>
+          <link rel="canonical" href={canonical} />
+          <link rel="alternate" hreflang={lang} href={canonical} />
+          <link rel="alternate" hreflang={other} href={new URL(alternate, Astro.site)} />
+          <link rel="alternate" hreflang="x-default" href={lang === 'es' ? canonical : new URL(alternate, Astro.site)} />
+        </>
+      )
+    }
     <meta name="theme-color" content="#e3eff1" />
     <script is:inline>
       // Set the theme before the first paint, so there is no flash
@@ -57,8 +84,10 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t('avatar.alt')} />
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
+    {home && <script type="application/ld+json" set:html={person} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
